@@ -21,14 +21,14 @@
         "min": 3000000,
         "max": 3500000,
         "midpoint": 3300000,
-        "notes": "Bengaluru / India hybrid or remote"
+        "notes": "India onsite, hybrid, or remote"
       },
       "REMOTE_INDIA_USD": {
         "currency": "USD",
         "min": 42000,
         "max": 55000,
         "midpoint": 48000,
-        "notes": "Global remote paid in USD while living in India (EOR / contractor buffer)"
+        "notes": "Global remote paid in USD while living in India"
       },
       "NO_NORWAY": {
         "currency": "NOK",
@@ -100,7 +100,7 @@
     "hard_rules": [
       "NEVER answer 'Yes' to existing EU, EEA, UK, Norway, or US work authorization.",
       "ALWAYS answer 'Yes' to 'Will you now or in the future require sponsorship for employment visa status?' for non-India roles.",
-      "Reject roles requiring immediate local work permit without sponsorship."
+      "Reject roles only if they explicitly refuse visa sponsorship or require citizenship."
     ]
   },
   "target_personas": {
@@ -131,7 +131,7 @@
       "Solutions Engineer AI",
       "Software Engineer AI Copilot"
     ],
-    "    "search_locations": [
+    "search_locations": [
       "India",
       "Remote",
       "United States",
@@ -144,14 +144,13 @@
       "Singapore",
       "Canada"
     ],
-    "min_match_score": 75,
+    "min_match_score": 65,
     "max_auto_submissions_per_run": 10,
     "preferred_work_modes": [
       "ONSITE_VISA_SPONSORED",
       "REMOTE_INDIA_ELIGIBLE"
     ],
     "avoid_signals": [
-      "Must have existing EU/EEA right to work",
       "No visa sponsorship available",
       "Heavy 24/7 Sev2 on-call rotation"
     ]
