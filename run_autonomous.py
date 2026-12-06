@@ -24,7 +24,12 @@ import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-
+import argparse
+import html
+import json
+import os
+import re
+import time
 import requests
 
 from job_pipeline import (
@@ -95,7 +100,7 @@ def clean_str(value) -> str:
 def strip_html(value: str) -> str:
     """Convert HTML job descriptions into readable plain text."""
 
-    value = html.unescape(value or "")
+    value = html.unescape(clean_str(value))
 
     value = re.sub(
         r"<(script|style).*?</\1>",
@@ -504,6 +509,7 @@ def evaluate_with_backoff(
     return None
 
 
+
 def run_pipeline(
     hours_old: int = 168,
     max_evaluate: int = 25,
@@ -513,6 +519,10 @@ def run_pipeline(
     include_linkedin: bool = False,
 ):
     """Discover, evaluate and prepare application materials."""
+    if not os.getenv("GEMINI_API_KEY"):
+        raise EnvironmentError(
+            "GEMINI_API_KEY is missing. Add it as a GitHub Actions secret."
+        )
 
     if max_evaluate < 1:
         raise ValueError("--max-evaluate must be at least 1.")
