@@ -127,7 +127,8 @@ def load_seen_urls() -> set[str]:
     with LOG_PATH.open("r", encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             url = (row.get("job_url") or "").strip()
-            if url:
+            status = (row.get("status") or "").strip()
+            if url and status != "ERROR_AUTOFILL":
                 seen.add(url)
     return seen
 
