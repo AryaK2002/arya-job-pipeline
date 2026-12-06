@@ -131,12 +131,18 @@
       "Solutions Engineer AI",
       "Software Engineer AI Copilot"
     ],
-    "search_locations": [
-      "Bengaluru, India",
+    "    "search_locations": [
+      "India",
       "Remote",
-      "Oslo, Norway",
-      "Berlin, Germany",
-      "Amsterdam, Netherlands"
+      "United States",
+      "United Kingdom",
+      "Germany",
+      "Netherlands",
+      "Norway",
+      "Ireland",
+      "Switzerland",
+      "Singapore",
+      "Canada"
     ],
     "min_match_score": 75,
     "max_auto_submissions_per_run": 10,
