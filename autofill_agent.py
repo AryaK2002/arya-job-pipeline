@@ -132,4 +132,8 @@ def main() -> None:
             headless=not args.visible,
         )
     )
-    print
+    print(f"[{status}] {summary}")
+
+
+if __name__ == "__main__":
+    main()
