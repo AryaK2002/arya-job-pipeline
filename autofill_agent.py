@@ -1,7 +1,6 @@
 """
-Stage 4: Fully Automated ATS Form Submission (Browser Use + Gemini)
-Navigates to the ATS URL, uploads the tailored PDF, enters COL-adjusted salary
-expectations and hardcoded visa rules, and clicks Submit automatically without manual pause.
+Stage 4: Fully Automated ATS Form Submission (Browser Use 1.0 + Gemini)
+Optimized for Gemini Free Tier: fast CAPTCHA bailout, 15-step cap, and 150s per-job timeout.
 """
 
 from __future__ import annotations
@@ -53,14 +52,15 @@ Cover letter / motivation note (if requested):
 CRITICAL WORK-AUTHORIZATION GUARDRAILS (NEVER VIOLATE):
 {rules_block}
 
-AUTONOMOUS SUBMISSION INSTRUCTIONS:
-1. Fill all required fields accurately. For salary expectation fields, enter the numeric midpoint from '{expected_salary}' matching the form's requested currency/unit.
-2. Upload the tailored PDF resume from {cv_pdf_path.resolve()}.
-3. Answer short open-ended questions concisely using Arya's verified Microsoft Dynamics 365 Supervisor AI, AI guardrails, and Jadavpur University background.
-4. Click the final Submit / Apply button and wait for the confirmation screen.
-5. Return a brief status summary starting with either:
-   - "SUBMITTED: <confirmation message>" if the application succeeded, OR
-   - "BLOCKED: <reason>" ONLY if a CAPTCHA, mandatory account login/2FA, or broken form prevents submission.
+FAST-STOP & EFFICIENCY RULES (STRICT):
+1. If you see a Cloudflare challenge, CAPTCHA, reCAPTCHA, or mandatory account login/2FA wall, DO NOT try to bypass it—STOP IMMEDIATELY and return "BLOCKED: <reason>".
+2. Use standard browser clicks and keyboard typing for dropdowns (never waste more than 2 tries on a single field or inspect React fiber internals).
+3. Batch standard text inputs together to stay under 12 steps total and avoid unnecessary screenshots.
+4. For salary expectation fields, enter the numeric midpoint from '{expected_salary}' matching the form's requested currency/unit.
+5. Upload the tailored PDF resume from {cv_pdf_path.resolve()}, click Submit / Apply, and wait for the confirmation screen.
+6. Return a brief status starting with either:
+   - "SUBMITTED: <confirmation message>" if submitted, OR
+   - "BLOCKED: <reason>" if blocked by CAPTCHA, login, or an unfillable form.
 """
 
 
@@ -70,8 +70,9 @@ async def auto_submit_application(
     cover_letter_file: Path | None,
     expected_salary: str,
     headless: bool = True,
+    timeout_seconds: int = 150,
 ) -> tuple[str, str]:
-    """Run fully automated ATS submission. Returns (status, summary_message)."""
+    """Run fully automated ATS submission with a hard per-job timeout."""
     if not os.getenv("GEMINI_API_KEY"):
         raise EnvironmentError("Set GEMINI_API_KEY in your environment before running autofill.")
 
@@ -91,17 +92,20 @@ async def auto_submit_application(
 
     task_prompt = build_autonomous_task(profile, job_url, cv_pdf, cover_letter_text, expected_salary)
     browser = Browser("chromium", headless=headless)
-    llm = ChatGoogle(model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
+    llm = ChatGoogle(model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"))
 
     agent = Agent(
         task=task_prompt,
         llm=llm,
         browser=browser,
     )
-    history = await agent.run()
+    try:
+        history = await asyncio.wait_for(agent.run(max_steps=15), timeout=timeout_seconds)
+    except asyncio.TimeoutError:
+        return "BLOCKED_TIMEOUT", f"Timed out after {timeout_seconds}s on {job_url}"
+
     final_val = history.final_result() if hasattr(history, "final_result") else history
     final_text = str(final_val or "").strip()
-
 
     if final_text.upper().startswith("SUBMITTED"):
         return "SUBMITTED", final_text
@@ -128,8 +132,4 @@ def main() -> None:
             headless=not args.visible,
         )
     )
-    print(f"[{status}] {summary}")
-
-
-if __name__ == "__main__":
-    main()
+    print
