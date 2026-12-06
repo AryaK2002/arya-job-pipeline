@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ personal.full_name }} - CV</title>
+  <style>
+    @page { size: A4; margin: 12mm 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9.2pt; line-height: 1.38; color: #1a1f2c; }
+    header { text-align: center; padding-bottom: 7px; margin-bottom: 9px; border-bottom: 1.4px solid #1e3a5f; }
+    h1 { font-size: 17pt; font-weight: 700; color: #102a43; letter-spacing: 0.04em; text-transform: uppercase; }
+    .headline { font-size: 9.5pt; font-weight: 600; color: #2b547e; margin-top: 2px; }
+    .contact { font-size: 8.6pt; color: #3d4a5d; margin-top: 4px; }
+    .contact a { color: #1e3a5f; text-decoration: none; }
+    section { margin-bottom: 9px; }
+    h2 { font-size: 9.3pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #1e3a5f; border-bottom: 0.8px solid #cbd5e1; padding-bottom: 2px; margin-bottom: 5px; }
+    .summary { font-size: 9.1pt; color: #243042; }
+    .entry { margin-bottom: 7px; }
+    .entry-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .entry-title { font-weight: 700; font-size: 9.4pt; color: #102a43; }
+    .entry-sub { font-weight: 400; color: #334155; }
+    .entry-dates { font-size: 8.7pt; font-weight: 600; color: #334155; white-space: nowrap; }
+    ul { margin-top: 3px; padding-left: 15px; }
+    li { margin-bottom: 2.5px; }
+    .bullet-label, .skills-label { font-weight: 700; color: #102a43; }
+    .skills-grid { font-size: 9pt; }
+    .skills-row { margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{ personal.full_name }}</h1>
+    <div class="headline">{{ tailored.headline }}</div>
+    <div class="contact">
+      {{ personal.location }}
+      {% if personal.phone %} | {{ personal.phone }}{% endif %}
+      {% if personal.email %} | <a href="mailto:{{ personal.email }}">{{ personal.email }}</a>{% endif %}
+      {% if personal.linkedin %} | <a href="{{ personal.linkedin }}">{{ personal.linkedin }}</a>{% endif %}
+      {% if personal.github %} | <a href="{{ personal.github }}">{{ personal.github }}</a>{% endif %}
+    </div>
+  </header>
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">{{ tailored.summary }}</p>
+  </section>
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      {% for category in tailored.skill_groups %}
+      <div class="skills-row"><span class="skills-label">{{ category["label"] }}:</span> {{ category["skills"] | join(", ") }}</div>
+      {% endfor %}
+    </div>
+  </section>
+  <section>
+    <h2>Experience</h2>
+    {% for role in tailored.experience %}
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">{{ role.title }} <span class="entry-sub">| {{ role.company }} | {{ role.location }}</span></div>
+        <div class="entry-dates">{{ role.dates }}</div>
+      </div>
+      <ul>
+        {% for bullet in role.bullets %}
+        <li>{% if bullet.label %}<span class="bullet-label">{{ bullet.label }}:</span> {% endif %}{{ bullet.text }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+  <section>
+    <h2>Education &amp; Research</h2>
+    {% for edu in education %}
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">{{ edu.degree }} <span class="entry-sub">| {{ edu.institution }} | CGPA: {{ edu.cgpa }}</span></div>
+        <div class="entry-dates">{{ edu.dates }}</div>
+      </div>
+      <ul>
+        {% for h in edu.highlights %}
+        <li><span class="bullet-label">{{ h.label }}:</span> {{ h.text }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+  <section>
+    <h2>Achievements &amp; Entrepreneurship</h2>
+    <ul>
+      {% for item in achievements %}
+      <li><span class="bullet-label">{{ item.label }}:</span> {{ item.text }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+</body>
+</html>
