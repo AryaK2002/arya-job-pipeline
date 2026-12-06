@@ -42,7 +42,7 @@ jobs:
       - name: Run autonomous pipeline (Stages 1-4)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: "gemini-2.5-flash"
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
         run: |
           MAX_SUB="${{ github.event.inputs.max_submissions || '10' }}"
           python3 run_autonomous.py --max-submissions "$MAX_SUB" --hours-old 24
