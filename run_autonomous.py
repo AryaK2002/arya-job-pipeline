@@ -1,9 +1,6 @@
 """
 End-to-End Autonomous Job Application Runner (Stages 1 -> 4)
-1. Scrapes fresh roles via python-jobspy across configured queries & locations (deduplicated).
-2. Evaluates visa eligibility, role fit (>=75), and COL-adjusted compensation (30-35 LPA India baseline).
-3. Generates a tailored 1-page PDF CV + 150-word cover letter.
-4. Automatically fills and submits the ATS form headlessly with zero manual review.
+Paced for Gemini Free Tier (<=12 RPM) with automatic 429 retry/backoff.
 """
 
 from __future__ import annotations
@@ -21,7 +18,7 @@ from job_pipeline import (
 )
 
 
-def discover_jobs(profile: dict, results_per_query: int = 10, hours_old: int = 48) -> list[dict]:
+def discover_jobs(profile: dict, results_per_query: int = 8, hours_old: int = 48) -> list[dict]:
     """Stage 1: Discover recent job listings via python-jobspy."""
     try:
         from jobspy import scrape_jobs  # type: ignore
@@ -37,7 +34,7 @@ def discover_jobs(profile: dict, results_per_query: int = 10, hours_old: int = 4
             print(f"-> Scraping '{query}' in '{location}'...")
             try:
                 df = scrape_jobs(
-                    site_name=["indeed", "linkedin", "glassdoor"],
+                    site_name=["indeed", "linkedin"],
                     search_term=query,
                     location=location,
                     results_wanted=results_per_query,
@@ -66,7 +63,25 @@ def discover_jobs(profile: dict, results_per_query: int = 10, hours_old: int = 4
     return discovered
 
 
-async def run_autonomous(max_submissions: int | None, hours_old: int, visible: bool) -> None:
+def evaluate_with_backoff(jd_text: str, job_url: str, min_score: int) -> dict | None:
+    """Call Stage 2+3 with automatic retry on Gemini 429 rate limits."""
+    for attempt in range(1, 4):
+        try:
+            return process_single_jd(jd_text, job_url=job_url, min_score=min_score)
+        except Exception as err:
+            msg = str(err)
+            if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
+                wait_s = 35 * attempt
+                print(f"   [RATE LIMIT] Waiting {wait_s}s before retry ({attempt}/3)...")
+                time.sleep(wait_s)
+            else:
+                print(f"   [WARN] Skipping job due to error: {msg[:200]}")
+                return None
+    print("   [WARN] Rate limit persisted after 3 retries; skipping job.")
+    return None
+
+
+async def run_autonomous(max_submissions: int | None, hours_old: int, visible: bool, max_evaluate: int = 40) -> None:
     profile = load_profile()
     prefs = profile["target_preferences"]
     limit = max_submissions or int(prefs.get("max_auto_submissions_per_run", 10))
@@ -77,9 +92,10 @@ async def run_autonomous(max_submissions: int | None, hours_old: int, visible: b
     print(f"-> Found {len(jobs)} candidate jobs ({len(seen_urls)} already in log).")
 
     submitted = 0
+    evaluated = 0
     for job in jobs:
-        if submitted >= limit:
-            print(f"-> Reached per-run submission cap ({limit}). Stopping cleanly.")
+        if submitted >= limit or evaluated >= max_evaluate:
+            print(f"-> Stopping cleanly (submitted={submitted}/{limit}, evaluated={evaluated}/{max_evaluate}).")
             break
 
         url = job["job_url"]
@@ -94,7 +110,10 @@ async def run_autonomous(max_submissions: int | None, hours_old: int, visible: b
             f"{job['description']}"
         )
 
-        pkg = process_single_jd(jd_text, job_url=url, min_score=min_score)
+        evaluated += 1
+        pkg = evaluate_with_backoff(jd_text, job_url=url, min_score=min_score)
+        time.sleep(5)  # stay safely under 15 RPM on Gemini Free Tier
+
         if not pkg:
             continue
 
@@ -122,17 +141,18 @@ async def run_autonomous(max_submissions: int | None, hours_old: int, visible: b
         print(f"   [{status}] {summary}")
         if status == "SUBMITTED":
             submitted += 1
-            time.sleep(5)  # brief pacing between submissions
+            time.sleep(5)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run fully autonomous Stages 1-4 job application pipeline")
-    parser.add_argument("--max-submissions", type=int, default=None, help="Max auto-submissions per run (default from profile: 10).")
-    parser.add_argument("--hours-old", type=int, default=48, help="Only scrape jobs posted within N hours (default: 48).")
+    parser.add_argument("--max-submissions", type=int, default=None, help="Max auto-submissions per run.")
+    parser.add_argument("--hours-old", type=int, default=48, help="Only scrape jobs posted within N hours.")
+    parser.add_argument("--max-evaluate", type=int, default=40, help="Max JDs to evaluate per run.")
     parser.add_argument("--visible", action="store_true", help="Show browser windows instead of headless mode.")
     args = parser.parse_args()
 
-    asyncio.run(run_autonomous(args.max_submissions, args.hours_old, args.visible))
+    asyncio.run(run_autonomous(args.max_submissions, args.hours_old, args.visible, args.max_evaluate))
 
 
 if __name__ == "__main__":
