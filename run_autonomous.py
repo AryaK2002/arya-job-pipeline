@@ -45,9 +45,14 @@ OUTPUT_DIR = BASE_DIR / "output"
 
 COUNTRY_MAP = {
     "india": "India",
+
     "united states": "USA",
+    "usa": "USA",
+    "us": "USA",
+
     "united kingdom": "UK",
     "uk": "UK",
+
     "germany": "Germany",
     "netherlands": "Netherlands",
     "norway": "Norway",
@@ -56,6 +61,17 @@ COUNTRY_MAP = {
     "singapore": "Singapore",
     "canada": "Canada",
     "australia": "Australia",
+
+    # Additional European target countries
+    "france": "France",
+    "sweden": "Sweden",
+    "denmark": "Denmark",
+    "finland": "Finland",
+    "poland": "Poland",
+    "spain": "Spain",
+    "portugal": "Portugal",
+    "czechia": "Czech Republic",
+    "czech republic": "Czech Republic",
 }
 
 DEFAULT_SEARCH_QUERIES = [
