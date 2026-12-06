@@ -2,36 +2,37 @@
 """
 Global Job Discovery Runner — Stages 1 to 3
 
-Stage 1: Discover jobs from Remotive, Arbeitnow, Indeed and LinkedIn.
-Stage 2: Evaluate relevance, sponsorship and salary using Gemini.
-Stage 3: Generate tailored CVs and cover letters.
+Stage 1: Discover jobs from Remotive, Arbeitnow and Indeed.
+Stage 2: Evaluate job fit, location, sponsorship and salary with Gemini.
+Stage 3: Prepare tailored CVs and cover letters.
 
 Safety:
-- No automatic applications.
-- No automatic form filling.
-- No salary-based rejection.
+- No automatic application submission.
+- No automatic ATS form filling.
+- No CAPTCHA or anti-bot bypass.
+- Salary is informational, not an automatic rejection criterion.
 - Sponsorship uncertainty is preserved for review.
-- Broad job discovery with no restrictive title or experience pre-filter.
+- LinkedIn scraping is opt-in because of observed rate limits.
 """
 
 from __future__ import annotations
 
 import argparse
-import asyncio
+import html
 import json
 import re
 import time
+from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 import requests
 
 from job_pipeline import (
+    get_minimum_match_score,
     load_profile,
     load_seen_urls,
-    process_single_jd,
-    get_minimum_match_score,
     normalize_job_url,
+    process_single_jd,
 )
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -52,7 +53,6 @@ COUNTRY_MAP = {
     "australia": "Australia",
 }
 
-# Broader queries supplement the profile's configured queries.
 DEFAULT_SEARCH_QUERIES = [
     "Technical Program Manager",
     "Technical Project Manager",
@@ -64,7 +64,7 @@ DEFAULT_SEARCH_QUERIES = [
     "Solutions Engineer",
     "Solutions Consultant",
     "Customer Engineer",
-    "Customer Success Engineer technical",
+    "Customer Success Engineer",
     "Implementation Engineer",
     "Deployment Engineer",
     "Technical Consultant",
@@ -77,7 +77,6 @@ DEFAULT_SEARCH_QUERIES = [
     "Full Stack Engineer",
     "Backend Engineer",
     "Applied AI Engineer",
-    "AI Engineer",
 ]
 
 
@@ -93,15 +92,22 @@ def clean_str(value) -> str:
     return result
 
 
-def strip_html(text: str) -> str:
-    text = re.sub(
+def strip_html(value: str) -> str:
+    """Convert HTML job descriptions into readable plain text."""
+
+    value = html.unescape(value or "")
+
+    value = re.sub(
         r"<(script|style).*?</\1>",
         " ",
-        text or "",
+        value,
         flags=re.IGNORECASE | re.DOTALL,
     )
-    text = re.sub(r"<[^>]+>", " ", text)
-    return re.sub(r"\s+", " ", text).strip()
+
+    value = re.sub(r"<[^>]+>", " ", value)
+    value = re.sub(r"\s+", " ", value)
+
+    return value.strip()
 
 
 def make_job(
@@ -119,6 +125,9 @@ def make_job(
     if not url or not title or not description:
         return None
 
+    if not url.startswith(("http://", "https://")):
+        return None
+
     return {
         "job_url": url,
         "title": title,
@@ -129,7 +138,7 @@ def make_job(
 
 
 def fetch_arbeitnow_jobs() -> list[dict]:
-    """Fetch European jobs from Arbeitnow."""
+    """Fetch publicly available jobs from Arbeitnow."""
 
     jobs = []
 
@@ -137,6 +146,7 @@ def fetch_arbeitnow_jobs() -> list[dict]:
         response = requests.get(
             "https://www.arbeitnow.com/api/job-board-api",
             timeout=25,
+            headers={"User-Agent": "AryaJobDiscovery/1.0"},
         )
         response.raise_for_status()
 
@@ -145,7 +155,11 @@ def fetch_arbeitnow_jobs() -> list[dict]:
             location = clean_str(item.get("location"))
 
             if item.get("remote"):
-                location = f"{location} (Remote)" if location else "Remote"
+                location = (
+                    f"{location} (Remote)"
+                    if location
+                    else "Remote"
+                )
 
             job = make_job(
                 item.get("url", ""),
@@ -166,7 +180,7 @@ def fetch_arbeitnow_jobs() -> list[dict]:
 
 
 def fetch_remotive_jobs() -> list[dict]:
-    """Fetch global remote jobs across multiple categories."""
+    """Fetch remote jobs from Remotive."""
 
     jobs = []
 
@@ -188,13 +202,17 @@ def fetch_remotive_jobs() -> list[dict]:
                     "limit": 100,
                 },
                 timeout=25,
+                headers={"User-Agent": "AryaJobDiscovery/1.0"},
             )
+
             response.raise_for_status()
 
             for item in response.json().get("jobs", []):
 
                 location = (
-                    clean_str(item.get("candidate_required_location"))
+                    clean_str(
+                        item.get("candidate_required_location")
+                    )
                     or "Worldwide"
                 )
 
@@ -211,7 +229,8 @@ def fetch_remotive_jobs() -> list[dict]:
 
         except Exception as error:
             print(
-                f"[WARN] Remotive category {category} unavailable: {error}"
+                f"[WARN] Remotive category {category} unavailable: "
+                f"{error}"
             )
 
     print(f"[DISCOVERY] Remotive: {len(jobs)} jobs")
@@ -220,15 +239,16 @@ def fetch_remotive_jobs() -> list[dict]:
 
 def discover_jobs(
     profile: dict,
-    results_per_query: int = 15,
+    results_per_query: int = 10,
     hours_old: int = 168,
+    max_searches: int = 20,
+    include_linkedin: bool = False,
 ) -> list[dict]:
     """
-    Stage 1: Discover broadly.
+    Discover jobs from public job APIs and JobSpy.
 
-    Do not reject jobs based on title, years of experience,
-    preferred qualifications, salary or unmentioned sponsorship.
-    Gemini performs the detailed evaluation later.
+    JobSpy searches are deliberately bounded and rotated daily.
+    LinkedIn is excluded by default due to observed 429 blocks.
     """
 
     discovered = []
@@ -238,7 +258,9 @@ def discover_jobs(
 
         for job in items:
 
-            url = normalize_job_url(job.get("job_url", ""))
+            url = normalize_job_url(
+                job.get("job_url", "")
+            )
 
             if not url or url in seen:
                 continue
@@ -247,6 +269,7 @@ def discover_jobs(
             job["job_url"] = url
             discovered.append(job)
 
+    # Public job-board APIs.
     add_jobs(fetch_remotive_jobs())
     add_jobs(fetch_arbeitnow_jobs())
 
@@ -254,14 +277,17 @@ def discover_jobs(
         from jobspy import scrape_jobs
     except ImportError:
         print(
-            "[WARN] python-jobspy is not installed. "
-            "Using direct job APIs only."
+            "[WARN] python-jobspy is unavailable. "
+            "Continuing with direct job APIs."
         )
         return discovered
 
     preferences = profile.get("target_preferences", {})
 
-    configured_queries = preferences.get("search_queries", [])
+    configured_queries = preferences.get(
+        "search_queries",
+        [],
+    )
 
     queries = list(dict.fromkeys(
         configured_queries + DEFAULT_SEARCH_QUERIES
@@ -269,81 +295,160 @@ def discover_jobs(
 
     locations = preferences.get(
         "search_locations",
-        ["India", "United States", "United Kingdom", "Germany",
-         "Netherlands", "Norway", "Ireland", "Switzerland",
-         "Singapore", "Canada", "Australia"],
+        [
+            "India",
+            "United States",
+            "United Kingdom",
+            "Germany",
+            "Netherlands",
+            "Norway",
+            "Ireland",
+            "Switzerland",
+            "Singapore",
+            "Canada",
+            "Australia",
+        ],
     )
+
+    # Build supported query/location combinations.
+    pairs = []
 
     for location in locations:
 
-        country = COUNTRY_MAP.get(location.lower())
+        country = COUNTRY_MAP.get(
+            str(location).strip().lower()
+        )
 
         if not country:
             print(
-                f"[INFO] Skipping unsupported JobSpy location: {location}"
+                f"[INFO] Direct API sources will cover "
+                f"remote/unsupported location: {location}"
             )
             continue
 
         for query in queries:
+            pairs.append((query, location, country))
 
-            print(
-                f"[SEARCH] {query} | {location}"
+    if not pairs:
+        print("[INFO] No supported JobSpy search combinations.")
+        return discovered
+
+    # Rotate the starting point each UTC day so that a large
+    # search matrix is covered gradually without hundreds of
+    # requests in one workflow execution.
+    day_number = datetime.now(
+        timezone.utc
+    ).timetuple().tm_yday
+
+    start = (day_number * max_searches) % len(pairs)
+
+    selected_pairs = [
+        pairs[(start + index) % len(pairs)]
+        for index in range(min(max_searches, len(pairs)))
+    ]
+
+    sites = ["indeed"]
+
+    if include_linkedin:
+        sites.append("linkedin")
+
+    print(
+        f"[DISCOVERY] JobSpy searches selected: "
+        f"{len(selected_pairs)} / {len(pairs)}"
+    )
+
+    print(
+        f"[DISCOVERY] JobSpy sources: {', '.join(sites)}"
+    )
+
+    for index, (query, location, country) in enumerate(
+        selected_pairs,
+        start=1,
+    ):
+
+        print(
+            f"[SEARCH {index}/{len(selected_pairs)}] "
+            f"{query} | {location}"
+        )
+
+        try:
+            dataframe = scrape_jobs(
+                site_name=sites,
+                search_term=query,
+                location=location,
+                country_indeed=country,
+                results_wanted=results_per_query,
+                hours_old=hours_old,
+                fetch_description=True,
             )
 
-            try:
-                dataframe = scrape_jobs(
-                    site_name=["indeed", "linkedin"],
-                    search_term=query,
-                    location=location,
-                    country_indeed=country,
-                    results_wanted=results_per_query,
-                    hours_old=hours_old,
-                    fetch_description=True,
-                )
+        except Exception as error:
 
-            except Exception as error:
+            message = str(error)
+            print(
+                f"[WARN] Search failed for {query} / "
+                f"{location}: {message[:250]}"
+            )
+
+            # Do not continue hammering a source after it blocks us.
+            if (
+                "429" in message
+                or "blocked" in message.lower()
+                or "rate limit" in message.lower()
+            ):
                 print(
-                    f"[WARN] Search failed for "
-                    f"{query} / {location}: {error}"
+                    "[STOP] Job-board rate limit detected. "
+                    "Stopping JobSpy searches for this run."
                 )
-                continue
+                break
 
-            if dataframe is None or dataframe.empty:
-                continue
+            continue
 
-            for _, row in dataframe.iterrows():
+        if dataframe is None or dataframe.empty:
+            continue
 
-                url = (
-                    clean_str(row.get("job_url_direct"))
-                    or clean_str(row.get("job_url"))
-                )
+        for _, row in dataframe.iterrows():
 
-                job = make_job(
-                    url,
-                    row.get("title", ""),
-                    row.get("company", ""),
-                    row.get("location", "") or location,
-                    row.get("description", ""),
-                )
+            url = (
+                clean_str(row.get("job_url_direct"))
+                or clean_str(row.get("job_url"))
+            )
 
-                if job:
-                    add_jobs([job])
+            job = make_job(
+                url,
+                row.get("title", ""),
+                row.get("company", ""),
+                row.get("location", "") or location,
+                strip_html(row.get("description", "")),
+            )
 
-    # Preserve discovery order; do not randomly shuffle results.
-    print(f"\n[DISCOVERY COMPLETE] {len(discovered)} unique jobs found.")
+            if job:
+                add_jobs([job])
+
+    print(
+        f"\n[DISCOVERY COMPLETE] "
+        f"{len(discovered)} unique jobs found."
+    )
 
     return discovered
 
 
 def save_discovered_jobs(jobs: list[dict]) -> Path:
-    """Save the discovery results for inspection."""
+    """Save newly discovered jobs for inspection."""
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_DIR.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
 
     path = OUTPUT_DIR / "discovered_jobs.json"
 
     path.write_text(
-        json.dumps(jobs, indent=2, ensure_ascii=False),
+        json.dumps(
+            jobs,
+            indent=2,
+            ensure_ascii=False,
+        ),
         encoding="utf-8",
     )
 
@@ -355,9 +460,9 @@ def evaluate_with_backoff(
     job_url: str,
     min_score: int,
 ):
-    """Evaluate a job with retries for Gemini rate limits."""
+    """Retry transient Gemini rate limits without submitting anything."""
 
-    for attempt in range(1, 5):
+    for attempt in range(1, 4):
 
         try:
             return process_single_jd(
@@ -370,34 +475,56 @@ def evaluate_with_backoff(
 
             message = str(error)
 
-            if (
+            rate_limited = (
                 "429" in message
                 or "RESOURCE_EXHAUSTED" in message
-            ):
+                or "quota" in message.lower()
+            )
+
+            if rate_limited and attempt < 3:
+
                 wait_seconds = 30 * attempt
 
                 print(
-                    f"[RATE LIMIT] Waiting {wait_seconds}s "
-                    f"(attempt {attempt}/4)"
+                    f"[GEMINI RATE LIMIT] "
+                    f"Waiting {wait_seconds}s "
+                    f"(attempt {attempt}/3)."
                 )
 
                 time.sleep(wait_seconds)
                 continue
 
-            print(f"[ERROR] Job evaluation failed: {message[:300]}")
+            print(
+                f"[ERROR] Evaluation failed: "
+                f"{message[:350]}"
+            )
+
             return None
 
-    print("[ERROR] Gemini retry limit reached.")
     return None
 
 
-async def run_pipeline(
+def run_pipeline(
     hours_old: int = 168,
-    max_evaluate: int = 100,
+    max_evaluate: int = 25,
     min_score: int | None = None,
-    results_per_query: int = 15,
+    results_per_query: int = 10,
+    max_searches: int = 20,
+    include_linkedin: bool = False,
 ):
-    """Discover, evaluate and prepare applications. Never submit them."""
+    """Discover, evaluate and prepare application materials."""
+
+    if max_evaluate < 1:
+        raise ValueError("--max-evaluate must be at least 1.")
+
+    if max_searches < 1:
+        raise ValueError("--max-searches must be at least 1.")
+
+    if results_per_query < 1:
+        raise ValueError("--results-per-query must be at least 1.")
+
+    if hours_old < 1:
+        raise ValueError("--hours-old must be at least 1.")
 
     profile = load_profile()
 
@@ -407,13 +534,17 @@ async def run_pipeline(
     )
 
     print("=" * 65)
-    print("GLOBAL JOB DISCOVERY AND CV TAILORING PIPELINE")
+    print("GLOBAL JOB DISCOVERY AND CV PREPARATION")
     print("=" * 65)
 
     print(f"[CONFIG] Minimum match score: {threshold}")
-    print(f"[CONFIG] Maximum evaluations: {max_evaluate}")
+    print(f"[CONFIG] Maximum AI evaluations: {max_evaluate}")
+    print(f"[CONFIG] Maximum JobSpy searches: {max_searches}")
+    print(f"[CONFIG] Results per search: {results_per_query}")
     print(f"[CONFIG] Job age window: {hours_old} hours")
-    print("[SAFETY] Automatic application submission is DISABLED.")
+
+    print("[SAFETY] Automatic application submission: DISABLED")
+    print("[SAFETY] Automatic form filling: DISABLED")
 
     previously_seen = load_seen_urls()
 
@@ -421,15 +552,22 @@ async def run_pipeline(
         profile,
         results_per_query=results_per_query,
         hours_old=hours_old,
+        max_searches=max_searches,
+        include_linkedin=include_linkedin,
     )
 
     new_jobs = [
-        job for job in jobs
-        if normalize_job_url(job["job_url"]) not in previously_seen
+        job
+        for job in jobs
+        if normalize_job_url(job["job_url"])
+        not in previously_seen
     ]
 
     print(f"\n[RESULTS] Total discovered: {len(jobs)}")
-    print(f"[RESULTS] Previously processed: {len(jobs) - len(new_jobs)}")
+    print(
+        f"[RESULTS] Previously processed: "
+        f"{len(jobs) - len(new_jobs)}"
+    )
     print(f"[RESULTS] New jobs: {len(new_jobs)}")
 
     discovery_file = save_discovered_jobs(new_jobs)
@@ -442,7 +580,7 @@ async def run_pipeline(
     for job in new_jobs:
 
         if evaluated >= max_evaluate:
-            print("[STOP] Maximum evaluation limit reached.")
+            print("[STOP] Maximum AI evaluation limit reached.")
             break
 
         url = job["job_url"]
@@ -458,8 +596,10 @@ async def run_pipeline(
         evaluated += 1
 
         print("\n" + "-" * 65)
+
         print(
-            f"[EVALUATING {evaluated}/{min(len(new_jobs), max_evaluate)}] "
+            f"[EVALUATING {evaluated}/"
+            f"{min(len(new_jobs), max_evaluate)}] "
             f"{job['title']} | {job['company']}"
         )
 
@@ -468,9 +608,6 @@ async def run_pipeline(
             job_url=url,
             min_score=threshold,
         )
-
-        # Gemini free-tier pacing.
-        time.sleep(6)
 
         if not package:
             continue
@@ -485,13 +622,23 @@ async def run_pipeline(
         )
 
         print(f"[SCORE] {evaluation.match_score}/100")
-        print(f"[SPONSORSHIP] {evaluation.sponsorship_status}")
+        print(
+            f"[SPONSORSHIP] "
+            f"{evaluation.sponsorship_status}"
+        )
         print(f"[WORK MODE] {evaluation.work_mode}")
         print(f"[CV] {package['cv_path']}")
-        print(f"[COVER LETTER] {package['cover_letter_path']}")
+        print(
+            f"[COVER LETTER] "
+            f"{package['cover_letter_path']}"
+        )
 
-        # process_single_jd already records TAILORED_READY.
-        # Do not append another CSV row here.
+        # process_single_jd writes the TAILORED_READY row.
+        # Do not append a duplicate row here.
+
+        # Gentle pacing between Gemini requests.
+        if evaluated < min(len(new_jobs), max_evaluate):
+            time.sleep(6)
 
     print("\n" + "=" * 65)
     print("PIPELINE FINISHED")
@@ -501,13 +648,16 @@ async def run_pipeline(
     print(f"Jobs evaluated: {evaluated}")
     print(f"Application packages prepared: {prepared}")
     print("Applications submitted: 0")
-    print(f"Review your files in: {OUTPUT_DIR}")
+    print(f"Review files in: {OUTPUT_DIR}")
 
 
 def main():
 
     parser = argparse.ArgumentParser(
-        description="Global job discovery and CV preparation."
+        description=(
+            "Global job discovery, relevance evaluation "
+            "and tailored CV preparation."
+        )
     )
 
     parser.add_argument(
@@ -520,8 +670,8 @@ def main():
     parser.add_argument(
         "--max-evaluate",
         type=int,
-        default=100,
-        help="Maximum number of jobs to evaluate.",
+        default=25,
+        help="Maximum number of jobs to evaluate with Gemini.",
     )
 
     parser.add_argument(
@@ -534,22 +684,38 @@ def main():
     parser.add_argument(
         "--results-per-query",
         type=int,
-        default=15,
-        help="Results requested per search query and location.",
+        default=10,
+        help="Maximum results requested per JobSpy search.",
+    )
+
+    parser.add_argument(
+        "--max-searches",
+        type=int,
+        default=20,
+        help="Maximum JobSpy query/location searches per run.",
+    )
+
+    parser.add_argument(
+        "--include-linkedin",
+        action="store_true",
+        help=(
+            "Also query LinkedIn through JobSpy. "
+            "May receive 429 rate limits; disabled by default."
+        ),
     )
 
     args = parser.parse_args()
 
-    asyncio.run(
-        run_pipeline(
-            hours_old=args.hours_old,
-            max_evaluate=args.max_evaluate,
-            min_score=args.min_score,
-            results_per_query=args.results_per_query,
-        )
+    run_pipeline(
+        hours_old=args.hours_old,
+        max_evaluate=args.max_evaluate,
+        min_score=args.min_score,
+        results_per_query=args.results_per_query,
+        max_searches=args.max_searches,
+        include_linkedin=args.include_linkedin,
     )
 
 
 if __name__ == "__main__":
     main()
-                    
+    
