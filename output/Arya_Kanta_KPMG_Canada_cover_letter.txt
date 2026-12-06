@@ -1,0 +1,5 @@
+I am writing to express my strong interest in the Senior Consultant, ML/AI Engineer position at KPMG Canada. With a track record of driving enterprise AI solutions and scalable cloud architectures, I am eager to contribute to KPMG's Data & AI practice by helping clients translate complex analytics into secure, production-ready capabilities.
+
+At Microsoft, I have specialized in building and scaling AI-powered contact center features and taking responsible AI guardrails from proof of concept to general availability across 50+ enterprise organizations. Notably, I designed rule-based profanity and PII guardrails that consumed zero AI credits and increased feature traffic by 47%. My technical foundation spans C#, Python, .NET, Azure, Kubernetes, and comprehensive test automation, complemented by cross-functional leadership and senior stakeholder engagement.
+
+Based in Bengaluru, India, I am open to global relocation and fully prepared to navigate immigration and sponsorship requirements for this opportunity with KPMG Canada. I welcome the chance to discuss how my hands-on AI engineering experience aligns with your team's mission.

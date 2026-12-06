@@ -1,0 +1,5 @@
+I am writing to express my strong interest in the AI Trainer (SWE) position at HireEase Services. With my background in building production-grade AI systems, full-stack applications, and robust testing frameworks at Microsoft, I am eager to contribute my engineering expertise to evaluate and benchmark advanced AI models.
+
+At Microsoft, I engineered full-stack AI features—such as contact-center guardrails and email summarization—deployed across 50+ enterprise organizations. I also built a functional-test pipeline from scratch using C# and Reqnroll featuring 95 scenarios that reduced manual validation time by 70%, and I developed rule-based guardrails that increased feature traffic by 47%. My technical foundation in Python, TypeScript, C#, and automated testing directly aligns with creating rigorous tasks and grading criteria for AI systems.
+
+Based in Bengaluru, India, I am fully available for remote engagement and ready to bring my experience in model evaluation, debugging, and reliable software delivery to your team.
