@@ -90,7 +90,7 @@ async def auto_submit_application(
     )
 
     task_prompt = build_autonomous_task(profile, job_url, cv_pdf, cover_letter_text, expected_salary)
-    browser = Browser(headless=headless)
+    browser = Browser("chromium", headless=headless)
     llm = ChatGoogle(model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
 
     agent = Agent(
