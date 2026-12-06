@@ -48,7 +48,7 @@ TEMPLATE_DIR = BASE_DIR / "templates"
 OUTPUT_DIR = BASE_DIR / "output"
 LOG_PATH = OUTPUT_DIR / "applications_log.csv"
 
-DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 RegionCode = Literal[
     "IN_LOCAL",
