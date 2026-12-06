@@ -1,0 +1,5 @@
+Dear hiring team at Forteil GmbH for bonify, I am writing to express my strong interest in the Governance & ICT Risk Manager position in Berlin. With a background in regulated enterprise software engineering at Microsoft, I am drawn to bonify's mission to make financial data secure, transparent, and accessible through robust governance and innovative FinTech solutions.
+
+In my current role at Microsoft, I have specialized in taking AI guardrails and risk-mitigation features from proof of concept to general availability across 50+ enterprise organizations. I designed rule-based compliance and safety guardrails that increased feature traffic by 47%, managed cross-functional design sessions, and coordinated senior leadership approvals for private-preview releases. My technical foundation spans rigorous functional test automation, production reliability, and operational metrics tracking.
+
+I am fully prepared to relocate to Berlin and eager to bring my hands-on operational discipline, cross-functional stakeholder management, and enthusiasm for automation to your governance and ICT risk frameworks. Thank you for considering my application.

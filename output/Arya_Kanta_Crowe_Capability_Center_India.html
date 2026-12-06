@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Arya Kanta - CV</title>
+  <style>
+    @page { size: A4; margin: 12mm 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9.2pt; line-height: 1.38; color: #1a1f2c; }
+    header { text-align: center; padding-bottom: 7px; margin-bottom: 9px; border-bottom: 1.4px solid #1e3a5f; }
+    h1 { font-size: 17pt; font-weight: 700; color: #102a43; letter-spacing: 0.04em; text-transform: uppercase; }
+    .headline { font-size: 9.5pt; font-weight: 600; color: #2b547e; margin-top: 2px; }
+    .contact { font-size: 8.6pt; color: #3d4a5d; margin-top: 4px; }
+    .contact a { color: #1e3a5f; text-decoration: none; }
+    section { margin-bottom: 9px; }
+    h2 { font-size: 9.3pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #1e3a5f; border-bottom: 0.8px solid #cbd5e1; padding-bottom: 2px; margin-bottom: 5px; }
+    .summary { font-size: 9.1pt; color: #243042; }
+    .entry { margin-bottom: 7px; }
+    .entry-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .entry-title { font-weight: 700; font-size: 9.4pt; color: #102a43; }
+    .entry-sub { font-weight: 400; color: #334155; }
+    .entry-dates { font-size: 8.7pt; font-weight: 600; color: #334155; white-space: nowrap; }
+    ul { margin-top: 3px; padding-left: 15px; }
+    li { margin-bottom: 2.5px; }
+    .bullet-label, .skills-label { font-weight: 700; color: #102a43; }
+    .skills-grid { font-size: 9pt; }
+    .skills-row { margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Arya Kanta</h1>
+    <div class="headline">Software Engineer | AI Guardrails, Responsible AI Risk &amp; Enterprise Copilot</div>
+    <div class="contact">
+      Bengaluru, India
+       | +91 97496 00637
+       | <a href="mailto:arya.kanta.in@gmail.com">arya.kanta.in@gmail.com</a>
+       | <a href="https://linkedin.com/in/arya-kanta">https://linkedin.com/in/arya-kanta</a>
+      
+    </div>
+  </header>
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">Software Engineer at Microsoft helping take an AI guardrails capability from proof of concept to general availability across 50+ enterprise organizations, including a rule-based alternative that increased feature traffic by 47%. Proven ability to independently operationalize privacy and risk workflows, conduct technical evaluations, and align engineering execution with responsible AI frameworks. First author of a peer-reviewed machine-learning paper and founder of a venture acquiring 37 customers and 10+ partners.</p>
+  </section>
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      
+      <div class="skills-row"><span class="skills-label">Languages:</span> C#, TypeScript, JavaScript, Python, SQL, KQL, C++</div>
+      
+      <div class="skills-row"><span class="skills-label">Backend &amp; Cloud:</span> .NET / ASP.NET Core, REST APIs, Azure Cosmos DB, Dataverse, Kubernetes, Docker</div>
+      
+      <div class="skills-row"><span class="skills-label">Frontend:</span> React, Power Apps Component Framework (PCF), Fluent UI</div>
+      
+      <div class="skills-row"><span class="skills-label">Testing &amp; CI/CD:</span> xUnit, NUnit, Reqnroll (BDD), Azure DevOps</div>
+      
+      <div class="skills-row"><span class="skills-label">Observability &amp; AI:</span> Geneva metrics, Jarvis dashboards, Kusto, IcM, prompt A/B testing, Copilot agent skills</div>
+      
+    </div>
+  </section>
+  <section>
+    <h2>Experience</h2>
+    
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">Software Engineer <span class="entry-sub">| Microsoft — Dynamics 365 Contact Center, Supervisor AI | Bengaluru, India</span></div>
+        <div class="entry-dates">Jul 2025 – Present</div>
+      </div>
+      <ul>
+        
+        <li><span class="bullet-label">AI Guardrails PoC to GA:</span> Built the guardrail UI in PCF, React, and TypeScript and improved backend service flows for processing guardrail results and routing alerts, helping take the capability from proof of concept to general availability across 50+ enterprise organizations.</li>
+        
+        <li><span class="bullet-label">Customer-Driven Guardrails:</span> Designed rule-based profanity and personal-information guardrails that consume no AI credits, addressing customer adoption barriers and increasing guardrail feature traffic by 47%.</li>
+        
+        <li><span class="bullet-label">Cross-Functional Execution:</span> Presented AI coaching and guardrails to senior leadership, supporting private-preview approval; led 10+ design sessions and technical walkthroughs across product, engineering, and partner teams.</li>
+        
+        <li><span class="bullet-label">Test Automation Pipeline:</span> Built a functional-test pipeline from scratch (C#, Reqnroll) that runs the real service against a live Dataverse org with mocked LLM dependencies; 95 scenarios run on every build, catching 20+ regressions before release and reducing manual validation time by 70%.</li>
+        
+        <li><span class="bullet-label">Observability &amp; Reliability:</span> Wired Geneva metrics into the service through a Kubernetes sidecar and built Jarvis dashboards and latency alerts, reducing time to detect issues by 50% while mitigating 5+ Sev2 production incidents.</li>
+        
+      </ul>
+    </div>
+    
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">Software Engineering Intern <span class="entry-sub">| Microsoft — Dynamics 365 Omnichannel | Bengaluru, India</span></div>
+        <div class="entry-dates">Jun 2024 – Jul 2024</div>
+      </div>
+      <ul>
+        
+        <li><span class="bullet-label">AI Email Summarization:</span> Built an AI Email Summary feature that extracted key discussion points from lengthy customer email threads, significantly reducing thread-reading time.</li>
+        
+        <li><span class="bullet-label">Scope Ownership &amp; PPO:</span> Delivered 100% of planned internship scope within two months and added three features—Copilot-assisted reply drafting, one-click copying, and in-product feedback—reducing reply-drafting effort by 50% and earning a Pre-Placement Offer.</li>
+        
+      </ul>
+    </div>
+    
+  </section>
+  <section>
+    <h2>Education &amp; Research</h2>
+    
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">B.E. in Electronics and Instrumentation Engineering <span class="entry-sub">| Jadavpur University, Kolkata | CGPA: 8.6/10</span></div>
+        <div class="entry-dates">2021 – 2025</div>
+      </div>
+      <ul>
+        
+        <li><span class="bullet-label">Publication:</span> First author, Can Alzheimer&#39;s Disease be Detected using Minimum Number of EEG Signals? (ESIC 2026, IEEE Xplore: https://ieeexplore.ieee.org/document/11495769). Applied DWT and PCA to 21-channel EEG signals; KNN achieved approximately 89% accuracy.</li>
+        
+        <li><span class="bullet-label">Competition:</span> Placed 5th among 60 teams in the ACM Undergraduate Project Contest.</li>
+        
+      </ul>
+    </div>
+    
+  </section>
+  <section>
+    <h2>Achievements &amp; Entrepreneurship</h2>
+    <ul>
+      
+      <li><span class="bullet-label">Amazon Women in Technology 2023:</span> Selected as one of 24 women in India.</li>
+      
+      <li><span class="bullet-label">Coding competition:</span> Ranked 1st among women at Jadavpur University&#39;s coding contest.</li>
+      
+      <li><span class="bullet-label">Founder, dREsscode:</span> Defined the product and acquired 37 customers and 10+ partner organizations for a recycled-fashion venture.</li>
+      
+    </ul>
+  </section>
+</body>
+</html>
