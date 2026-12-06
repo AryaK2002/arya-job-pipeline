@@ -1,0 +1,282 @@
+{
+  "personal": {
+    "full_name": "Arya Kanta",
+    "location": "Bengaluru, India",
+    "email": "arya.kanta.in@gmail.com",
+    "phone": "+91 97496 00637",
+    "linkedin": "https://linkedin.com/in/arya-kanta",
+    "github": "",
+    "portfolio": ""
+  },
+  "compensation_targets": {
+    "base_india_inr": {
+      "min": 3000000,
+      "max": 3500000,
+      "currency": "INR",
+      "display": "30-35 LPA INR"
+    },
+    "col_adjusted_by_region": {
+      "IN_LOCAL": {
+        "currency": "INR",
+        "min": 3000000,
+        "max": 3500000,
+        "midpoint": 3300000,
+        "notes": "Bengaluru / India hybrid or remote"
+      },
+      "REMOTE_INDIA_USD": {
+        "currency": "USD",
+        "min": 42000,
+        "max": 55000,
+        "midpoint": 48000,
+        "notes": "Global remote paid in USD while living in India (EOR / contractor buffer)"
+      },
+      "NO_NORWAY": {
+        "currency": "NOK",
+        "min": 750000,
+        "max": 900000,
+        "midpoint": 820000,
+        "notes": "Oslo / Norway COL & tax adjusted equivalent"
+      },
+      "EU_WEST_NORTH": {
+        "currency": "EUR",
+        "min": 68000,
+        "max": 82000,
+        "midpoint": 75000,
+        "notes": "Germany, Netherlands, Ireland, Sweden, Denmark, France, Finland"
+      },
+      "EU_SOUTH_EAST": {
+        "currency": "EUR",
+        "min": 52000,
+        "max": 65000,
+        "midpoint": 58000,
+        "notes": "Spain, Portugal, Poland, Estonia, Czechia"
+      },
+      "CH_SWITZERLAND": {
+        "currency": "CHF",
+        "min": 110000,
+        "max": 130000,
+        "midpoint": 120000,
+        "notes": "Zurich / Geneva COL adjusted equivalent"
+      },
+      "UK": {
+        "currency": "GBP",
+        "min": 62000,
+        "max": 75000,
+        "midpoint": 68000,
+        "notes": "London / UK COL & tax adjusted equivalent"
+      },
+      "US": {
+        "currency": "USD",
+        "min": 115000,
+        "max": 140000,
+        "midpoint": 128000,
+        "notes": "US tech hub / US remote COL adjusted equivalent"
+      },
+      "CA_CANADA": {
+        "currency": "CAD",
+        "min": 105000,
+        "max": 125000,
+        "midpoint": 115000,
+        "notes": "Toronto / Vancouver COL adjusted equivalent"
+      },
+      "SG_SINGAPORE": {
+        "currency": "SGD",
+        "min": 85000,
+        "max": 105000,
+        "midpoint": 95000,
+        "notes": "Singapore COL adjusted equivalent"
+      }
+    },
+    "salary_rule": "If a JD lists a salary range whose maximum is more than 15% below the regional COL-adjusted minimum, mark work_mode as REJECT. When an ATS form asks for expected salary, enter the regional midpoint in the local currency."
+  },
+  "work_authorization_guardrails": {
+    "current_country": "India",
+    "has_existing_eu_right_to_work": false,
+    "has_existing_uk_right_to_work": false,
+    "has_existing_us_right_to_work": false,
+    "requires_visa_sponsorship_for_relocation": true,
+    "open_to_relocation": true,
+    "india_remote_eligible": true,
+    "hard_rules": [
+      "NEVER answer 'Yes' to existing EU, EEA, UK, Norway, or US work authorization.",
+      "ALWAYS answer 'Yes' to 'Will you now or in the future require sponsorship for employment visa status?' for non-India roles.",
+      "Reject roles requiring immediate local work permit without sponsorship."
+    ]
+  },
+  "target_personas": {
+    "AI_GOVERNANCE": {
+      "headline": "Software Engineer | AI Guardrails, Responsible AI Risk & Enterprise Copilot",
+      "summary_focus": "Lead with taking AI guardrails from PoC to GA across 50+ enterprise organizations, designing rule-based profanity/PII guardrails (+47% traffic, zero AI credits), leadership private-preview approvals, and observability/reliability."
+    },
+    "TPM_SOLUTIONS": {
+      "headline": "Technical Program & Solutions Engineer | Enterprise AI & Dynamics 365",
+      "summary_focus": "Lead with cross-functional execution (10+ design sessions, senior leadership demos for private-preview approval), customer-driven guardrail adoption (+47% traffic across 50+ orgs), developer AI productivity sessions (25+ engineers), and dREsscode founder ownership."
+    },
+    "AI_SWE": {
+      "headline": "Software Engineer | AI-Powered Contact Center, Full-Stack & Production Reliability",
+      "summary_focus": "Lead with full-stack AI engineering (C#, .NET, TypeScript, React, PCF, Azure Cosmos DB, Kubernetes), functional test automation (95 Reqnroll scenarios, -70% manual validation), Geneva/Jarvis observability (-50% TTD), and 50+ enterprise org GA delivery."
+    }
+  },
+  "target_preferences": {
+    "roles": [
+      "Technical Program Manager (TPM)",
+      "Solutions Consultant / Solutions Engineer",
+      "AI Governance / Responsible AI Risk Specialist",
+      "Product Manager (Technical / AI)",
+      "Software Engineer (Product / Applied AI)"
+    ],
+    "search_queries": [
+      "Technical Program Manager AI",
+      "AI Governance Specialist",
+      "Solutions Engineer AI",
+      "Software Engineer AI Copilot"
+    ],
+    "search_locations": [
+      "Bengaluru, India",
+      "Remote",
+      "Oslo, Norway",
+      "Berlin, Germany",
+      "Amsterdam, Netherlands"
+    ],
+    "min_match_score": 75,
+    "max_auto_submissions_per_run": 10,
+    "preferred_work_modes": [
+      "ONSITE_VISA_SPONSORED",
+      "REMOTE_INDIA_ELIGIBLE"
+    ],
+    "avoid_signals": [
+      "Must have existing EU/EEA right to work",
+      "No visa sponsorship available",
+      "Heavy 24/7 Sev2 on-call rotation"
+    ]
+  },
+  "base_summary": "Software Engineer at Microsoft building AI-powered contact-center capabilities across frontend, backend services, automated testing, and production reliability. Helped take an AI guardrails capability from proof of concept to general availability across 50+ enterprise organizations, including a rule-based alternative that increased feature traffic by 47%. First author of a peer-reviewed machine-learning paper and founder of a venture that acquired 37 customers and 10+ partners.",
+  "experience": [
+    {
+      "id": "microsoft_swe",
+      "company": "Microsoft — Dynamics 365 Contact Center, Supervisor AI",
+      "title": "Software Engineer",
+      "location": "Bengaluru, India",
+      "dates": "Jul 2025 – Present",
+      "bullets": [
+        {
+          "id": "ms_end_to_end",
+          "label": "End-to-end product engineering",
+          "personas": ["AI_GOVERNANCE", "TPM_SOLUTIONS", "AI_SWE"],
+          "text": "Built the guardrail UI in PCF, React, and TypeScript and improved backend service flows for processing guardrail results and routing alerts to agents and supervisors; helped take the capability from proof of concept to general availability across 50+ enterprise organizations."
+        },
+        {
+          "id": "ms_customer_driven",
+          "label": "Customer-driven engineering",
+          "personas": ["AI_GOVERNANCE", "TPM_SOLUTIONS", "AI_SWE"],
+          "text": "Designed rule-based profanity and personal-information guardrails that consume no AI credits, addressing customer adoption barriers and increasing guardrail feature traffic by 47%."
+        },
+        {
+          "id": "ms_test_automation",
+          "label": "Test automation",
+          "personas": ["AI_SWE", "AI_GOVERNANCE"],
+          "text": "Built a functional-test pipeline from scratch (C#, Reqnroll) that runs the real service against a live Dataverse org with mocked LLM dependencies; 95 scenarios (30+ self-authored) run on every build, catching 20+ regressions before release and reducing manual validation time by 70%."
+        },
+        {
+          "id": "ms_reliability",
+          "label": "Production reliability",
+          "personas": ["AI_SWE", "TPM_SOLUTIONS"],
+          "text": "Mitigated 5+ Sev2 production incidents using feature-flag rollbacks and targeted fixes; shipped permanent fixes across four release versions."
+        },
+        {
+          "id": "ms_observability",
+          "label": "Observability",
+          "personas": ["AI_SWE", "AI_GOVERNANCE"],
+          "text": "Wired Geneva metrics into the service through a Kubernetes sidecar and built Jarvis dashboards and latency alerts, reducing time to detect issues by 50%; conducted root-cause analyses to prevent recurring incidents."
+        },
+        {
+          "id": "ms_cross_functional",
+          "label": "Cross-functional execution",
+          "personas": ["TPM_SOLUTIONS", "AI_GOVERNANCE"],
+          "text": "Presented AI coaching and guardrails to senior leadership, supporting private-preview approval; led 10+ design sessions and technical walkthroughs across product, engineering, and partner teams."
+        },
+        {
+          "id": "ms_dev_productivity",
+          "label": "Developer productivity",
+          "personas": ["TPM_SOLUTIONS", "AI_SWE"],
+          "text": "Built AI assistants that consolidate multi-step setup workflows into one command and organized four AI productivity sessions for 25+ engineers; cut own feature delivery time by 35% through daily AI-assisted development."
+        }
+      ]
+    },
+    {
+      "id": "microsoft_intern",
+      "company": "Microsoft — Dynamics 365 Omnichannel",
+      "title": "Software Engineering Intern",
+      "location": "Bengaluru, India",
+      "dates": "Jun 2024 – Jul 2024",
+      "bullets": [
+        {
+          "id": "intern_email_summary",
+          "label": "AI-powered email summarization",
+          "personas": ["AI_SWE", "AI_GOVERNANCE", "TPM_SOLUTIONS"],
+          "text": "Built an AI Email Summary feature that extracted key discussion points from lengthy customer email threads, significantly reducing thread-reading time."
+        },
+        {
+          "id": "intern_scope_ownership",
+          "label": "Scope ownership",
+          "personas": ["TPM_SOLUTIONS", "AI_SWE", "AI_GOVERNANCE"],
+          "text": "Delivered 100% of planned internship scope within two months and added three features—Copilot-assisted reply drafting, one-click copying, and in-product feedback—reducing reply-drafting effort by 50%; presented two leadership demos and earned a Pre-Placement Offer (PPO)."
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "label": "Languages",
+      "skills": ["C#", "TypeScript", "JavaScript", "Python", "SQL", "KQL", "C++"]
+    },
+    {
+      "label": "Backend & Cloud",
+      "skills": [".NET / ASP.NET Core", "REST APIs", "Azure Cosmos DB", "Dataverse", "Kubernetes", "Docker"]
+    },
+    {
+      "label": "Frontend",
+      "skills": ["React", "Power Apps Component Framework (PCF)", "Fluent UI"]
+    },
+    {
+      "label": "Testing & CI/CD",
+      "skills": ["xUnit", "NUnit", "Reqnroll (BDD)", "Azure DevOps"]
+    },
+    {
+      "label": "Observability & AI",
+      "skills": ["Geneva metrics", "Jarvis dashboards", "Kusto", "IcM", "prompt A/B testing", "Copilot agent skills"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.E. in Electronics and Instrumentation Engineering",
+      "institution": "Jadavpur University, Kolkata",
+      "cgpa": "8.6/10",
+      "dates": "2021 – 2025",
+      "highlights": [
+        {
+          "label": "Publication",
+          "text": "First author, Can Alzheimer's Disease be Detected using Minimum Number of EEG Signals? (ESIC 2026, IEEE Xplore: https://ieeexplore.ieee.org/document/11495769). Applied DWT and PCA to 21-channel EEG signals; KNN achieved approximately 89% accuracy."
+        },
+        {
+          "label": "Competition",
+          "text": "Placed 5th among 60 teams in the ACM Undergraduate Project Contest."
+        }
+      ]
+    }
+  ],
+  "achievements_and_entrepreneurship": [
+    {
+      "label": "Amazon Women in Technology 2023",
+      "text": "Selected as one of 24 women in India."
+    },
+    {
+      "label": "Coding competition",
+      "text": "Ranked 1st among women at Jadavpur University's coding contest."
+    },
+    {
+      "label": "Founder, dREsscode",
+      "text": "Defined the product and acquired 37 customers and 10+ partner organizations for a recycled-fashion venture."
+    }
+  ]
+}
