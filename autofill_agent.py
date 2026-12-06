@@ -97,10 +97,11 @@ async def auto_submit_application(
         task=task_prompt,
         llm=llm,
         browser=browser,
-        available_file_paths=[str(cv_pdf.resolve())],
     )
     history = await agent.run()
-    final_text = str(history.final_result() or "").strip()
+    final_val = history.final_result() if hasattr(history, "final_result") else history
+    final_text = str(final_val or "").strip()
+
 
     if final_text.upper().startswith("SUBMITTED"):
         return "SUBMITTED", final_text
