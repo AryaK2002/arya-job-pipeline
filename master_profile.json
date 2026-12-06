@@ -1,3 +1,4 @@
+
 {
   "personal": {
     "full_name": "Arya Kanta",
@@ -35,7 +36,7 @@
         "min": 750000,
         "max": 900000,
         "midpoint": 820000,
-        "notes": "Oslo / Norway COL & tax adjusted equivalent"
+        "notes": "Oslo / Norway COL adjusted equivalent"
       },
       "EU_WEST_NORTH": {
         "currency": "EUR",
@@ -63,7 +64,7 @@
         "min": 62000,
         "max": 75000,
         "midpoint": 68000,
-        "notes": "London / UK COL & tax adjusted equivalent"
+        "notes": "London / UK COL adjusted equivalent"
       },
       "US": {
         "currency": "USD",
@@ -87,7 +88,7 @@
         "notes": "Singapore COL adjusted equivalent"
       }
     },
-    "salary_rule": "If a JD lists a salary range whose maximum is more than 15% below the regional COL-adjusted minimum, mark work_mode as REJECT. When an ATS form asks for expected salary, enter the regional midpoint in the local currency."
+    "salary_rule": "Salary is informational, not a hard rejection filter. Missing salary must never cause rejection. If salary is disclosed, show it in local currency and assess it against the candidate's flexible compensation expectations. Never reject solely because salary is below the target. When an ATS form asks for expected salary, use the relevant regional midpoint only when appropriate and never invent or misrepresent current compensation."
   },
   "work_authorization_guardrails": {
     "current_country": "India",
@@ -98,42 +99,103 @@
     "open_to_relocation": true,
     "india_remote_eligible": true,
     "hard_rules": [
-      "NEVER answer 'Yes' to existing EU, EEA, UK, Norway, or US work authorization.",
-      "ALWAYS answer 'Yes' to 'Will you now or in the future require sponsorship for employment visa status?' for non-India roles.",
-      "Reject roles only if they explicitly refuse visa sponsorship or require citizenship."
+      "Never claim existing EU, EEA, UK, Norway, or US work authorization.",
+      "For roles requiring relocation and employer-sponsored work authorization, answer honestly that sponsorship is required.",
+      "Do not automatically reject international roles when sponsorship information is missing. Mark sponsorship as UNKNOWN.",
+      "Reject only when the employer explicitly refuses required sponsorship, explicitly requires citizenship, or clearly mandates existing work authorization without offering sponsorship.",
+      "Do not assume that a remote role outside India permits working remotely from India. Verify the permitted hiring location.",
+      "Never fabricate work authorization, visa status, or relocation eligibility.",
+      "Distinguish between sponsorship explicitly available, sponsorship explicitly unavailable, and sponsorship not mentioned."
     ]
   },
   "target_personas": {
     "AI_GOVERNANCE": {
-      "headline": "Software Engineer | AI Guardrails, Responsible AI Risk & Enterprise Copilot",
-      "summary_focus": "Lead with taking AI guardrails from PoC to GA across 50+ enterprise organizations, designing rule-based profanity/PII guardrails (+47% traffic, zero AI credits), leadership private-preview approvals, and observability/reliability."
+      "headline": "AI Governance & Responsible AI | Enterprise AI Guardrails",
+      "summary_focus": "Lead with enterprise AI guardrails, rule-based profanity and personal-information controls, customer adoption growth of 47%, zero AI-credit consumption, production reliability and cross-functional execution."
+    },
+    "TPM_PROGRAM": {
+      "headline": "Technical Program Management | Enterprise AI & Product Delivery",
+      "summary_focus": "Lead with cross-functional execution, 10+ design sessions, senior leadership presentations, private-preview approval, delivery across 50+ enterprise organizations and developer productivity initiatives involving 25+ engineers."
+    },
+    "PRODUCT": {
+      "headline": "Technical Product Management | Enterprise AI & SaaS",
+      "summary_focus": "Lead with customer adoption, product delivery from proof of concept to general availability, customer-driven feature improvements, 47% traffic growth and cross-functional collaboration."
+    },
+    "SOLUTIONS": {
+      "headline": "Solutions & Customer Engineering | Enterprise AI",
+      "summary_focus": "Lead with technical walkthroughs, customer problems, enterprise product demonstrations, solution design, guardrail adoption and delivery across 50+ enterprise organizations."
+    },
+    "IMPLEMENTATION": {
+      "headline": "Implementation & Deployment Engineering | Enterprise SaaS",
+      "summary_focus": "Lead with production deployment, C# and .NET services, Dataverse integrations, functional testing, observability, incident resolution and enterprise rollout."
+    },
+    "AI_SWE": {
+      "headline": "Software Engineer | Full Stack, Enterprise AI & Reliability",
+      "summary_focus": "Lead with C#, .NET, TypeScript, React, PCF, backend services, 95 functional test scenarios, production reliability, observability and enterprise GA delivery."
     },
     "TPM_SOLUTIONS": {
       "headline": "Technical Program & Solutions Engineer | Enterprise AI & Dynamics 365",
-      "summary_focus": "Lead with cross-functional execution (10+ design sessions, senior leadership demos for private-preview approval), customer-driven guardrail adoption (+47% traffic across 50+ orgs), developer AI productivity sessions (25+ engineers), and dREsscode founder ownership."
-    },
-    "AI_SWE": {
-      "headline": "Software Engineer | AI-Powered Contact Center, Full-Stack & Production Reliability",
-      "summary_focus": "Lead with full-stack AI engineering (C#, .NET, TypeScript, React, PCF, Azure Cosmos DB, Kubernetes), functional test automation (95 Reqnroll scenarios, -70% manual validation), Geneva/Jarvis observability (-50% TTD), and 50+ enterprise org GA delivery."
+      "summary_focus": "Lead with cross-functional execution, technical walkthroughs, leadership presentations, customer adoption, developer productivity initiatives and enterprise delivery."
     }
   },
   "target_preferences": {
     "roles": [
-      "Technical Program Manager (TPM)",
-      "Solutions Consultant / Solutions Engineer",
-      "AI Governance / Responsible AI Risk Specialist",
-      "Product Manager (Technical / AI)",
-      "Software Engineer (Product / Applied AI)"
+      "Technical Program Manager",
+      "Technical Program Management",
+      "Program Manager",
+      "Technical Project Manager",
+      "Product Manager",
+      "Associate Product Manager",
+      "Technical Product Manager",
+      "Product Operations",
+      "Solutions Engineer",
+      "Solutions Consultant",
+      "Customer Engineer",
+      "Customer Success Engineer",
+      "AI Governance Specialist",
+      "Responsible AI Specialist",
+      "AI Risk Specialist",
+      "Trust and Safety",
+      "Software Engineer",
+      "Full Stack Engineer",
+      "Backend Engineer",
+      "Applied AI Engineer",
+      "Implementation Engineer",
+      "Deployment Engineer",
+      "Technical Consultant",
+      "Professional Services Engineer"
     ],
     "search_queries": [
+      "Technical Program Manager",
       "Technical Program Manager AI",
-      "AI Governance Specialist",
-      "Solutions Engineer AI",
-      "Software Engineer AI Copilot"
+      "Technical Project Manager",
+      "Program Manager technology",
+      "Associate Product Manager",
+      "Technical Product Manager AI",
+      "Product Manager enterprise SaaS",
+      "Product Operations",
+      "Solutions Engineer",
+      "Solutions Consultant",
+      "Customer Engineer",
+      "Customer Success Engineer",
+      "AI Governance",
+      "Responsible AI",
+      "AI Risk",
+      "Trust and Safety",
+      "Software Engineer",
+      "Software Development Engineer" ,
+      "Full Stack Engineer",
+      "Backend Engineer",
+      "Applied AI Engineer",
+      "Implementation Engineer",
+      "Deployment Engineer",
+      "Technical Consultant",
+      "Professional Services Engineer"
     ],
     "search_locations": [
       "India",
       "Remote",
+      "Worldwide Remote",
       "United States",
       "United Kingdom",
       "Germany",
@@ -141,17 +203,49 @@
       "Norway",
       "Ireland",
       "Switzerland",
+      "France",
+      "Sweden",
+      "Denmark",
+      "Finland",
+      "Poland",
+      "Spain",
+      "Portugal",
+      "Estonia",
+      "Czechia",
       "Singapore",
-      "Canada"
+      "Canada",
+      "Australia"
     ],
-    "min_match_score": 65,
-    "max_auto_submissions_per_run": 10,
+    "min_match_score": 55,
+    "max_auto_submissions_per_run": 0,
     "preferred_work_modes": [
       "ONSITE_VISA_SPONSORED",
       "REMOTE_INDIA_ELIGIBLE"
     ],
+    "include_experience_years": {
+      "minimum": 0,
+      "preferred_maximum": 3,
+      "consider_flexible_maximum": 5
+    },
+    "sponsorship_unknown_included": true,
+    "compensation_flexible": true,
+    "employment_types": [
+      "Full-time",
+      "Contract if exceptionally strong"
+    ],
+    "role_families": [
+      "TPM / Program Management",
+      "Product Management",
+      "Solutions / Customer Engineering",
+      "AI Governance / Responsible AI",
+      "Software Engineering",
+      "Deployment / Implementation Engineering",
+      "Technical Consulting",
+      "Product Operations"
+    ],
     "avoid_signals": [
-      "No visa sponsorship available",
+      "Explicit refusal to provide required visa sponsorship",
+      "Citizenship-only eligibility requirements",
       "Heavy 24/7 Sev2 on-call rotation"
     ]
   },
@@ -167,43 +261,82 @@
         {
           "id": "ms_end_to_end",
           "label": "End-to-end product engineering",
-          "personas": ["AI_GOVERNANCE", "TPM_SOLUTIONS", "AI_SWE"],
+          "personas": [
+            "AI_GOVERNANCE",
+            "TPM_SOLUTIONS",
+            "AI_SWE",
+            "TPM_PROGRAM",
+            "PRODUCT",
+            "SOLUTIONS",
+            "IMPLEMENTATION"
+          ],
           "text": "Built the guardrail UI in PCF, React, and TypeScript and improved backend service flows for processing guardrail results and routing alerts to agents and supervisors; helped take the capability from proof of concept to general availability across 50+ enterprise organizations."
         },
         {
           "id": "ms_customer_driven",
           "label": "Customer-driven engineering",
-          "personas": ["AI_GOVERNANCE", "TPM_SOLUTIONS", "AI_SWE"],
+          "personas": [
+            "AI_GOVERNANCE",
+            "TPM_SOLUTIONS",
+            "AI_SWE",
+            "TPM_PROGRAM",
+            "PRODUCT",
+            "SOLUTIONS"
+          ],
           "text": "Designed rule-based profanity and personal-information guardrails that consume no AI credits, addressing customer adoption barriers and increasing guardrail feature traffic by 47%."
         },
         {
           "id": "ms_test_automation",
           "label": "Test automation",
-          "personas": ["AI_SWE", "AI_GOVERNANCE"],
+          "personas": [
+            "AI_SWE",
+            "AI_GOVERNANCE",
+            "IMPLEMENTATION"
+          ],
           "text": "Built a functional-test pipeline from scratch (C#, Reqnroll) that runs the real service against a live Dataverse org with mocked LLM dependencies; 95 scenarios (30+ self-authored) run on every build, catching 20+ regressions before release and reducing manual validation time by 70%."
         },
         {
           "id": "ms_reliability",
           "label": "Production reliability",
-          "personas": ["AI_SWE", "TPM_SOLUTIONS"],
+          "personas": [
+            "AI_SWE",
+            "TPM_SOLUTIONS",
+            "IMPLEMENTATION",
+            "SOLUTIONS"
+          ],
           "text": "Mitigated 5+ Sev2 production incidents using feature-flag rollbacks and targeted fixes; shipped permanent fixes across four release versions."
         },
         {
           "id": "ms_observability",
           "label": "Observability",
-          "personas": ["AI_SWE", "AI_GOVERNANCE"],
+          "personas": [
+            "AI_SWE",
+            "AI_GOVERNANCE",
+            "IMPLEMENTATION"
+          ],
           "text": "Wired Geneva metrics into the service through a Kubernetes sidecar and built Jarvis dashboards and latency alerts, reducing time to detect issues by 50%; conducted root-cause analyses to prevent recurring incidents."
         },
         {
           "id": "ms_cross_functional",
           "label": "Cross-functional execution",
-          "personas": ["TPM_SOLUTIONS", "AI_GOVERNANCE"],
+          "personas": [
+            "TPM_SOLUTIONS",
+            "AI_GOVERNANCE",
+            "TPM_PROGRAM",
+            "PRODUCT",
+            "SOLUTIONS"
+          ],
           "text": "Presented AI coaching and guardrails to senior leadership, supporting private-preview approval; led 10+ design sessions and technical walkthroughs across product, engineering, and partner teams."
         },
         {
           "id": "ms_dev_productivity",
           "label": "Developer productivity",
-          "personas": ["TPM_SOLUTIONS", "AI_SWE"],
+          "personas": [
+            "TPM_SOLUTIONS",
+            "AI_SWE",
+            "TPM_PROGRAM",
+            "PRODUCT"
+          ],
           "text": "Built AI assistants that consolidate multi-step setup workflows into one command and organized four AI productivity sessions for 25+ engineers; cut own feature delivery time by 35% through daily AI-assisted development."
         }
       ]
@@ -218,13 +351,25 @@
         {
           "id": "intern_email_summary",
           "label": "AI-powered email summarization",
-          "personas": ["AI_SWE", "AI_GOVERNANCE", "TPM_SOLUTIONS"],
+          "personas": [
+            "AI_SWE",
+            "AI_GOVERNANCE",
+            "TPM_SOLUTIONS",
+            "PRODUCT",
+            "SOLUTIONS"
+          ],
           "text": "Built an AI Email Summary feature that extracted key discussion points from lengthy customer email threads, significantly reducing thread-reading time."
         },
         {
           "id": "intern_scope_ownership",
           "label": "Scope ownership",
-          "personas": ["TPM_SOLUTIONS", "AI_SWE", "AI_GOVERNANCE"],
+          "personas": [
+            "TPM_SOLUTIONS",
+            "AI_SWE",
+            "AI_GOVERNANCE",
+            "TPM_PROGRAM",
+            "PRODUCT"
+          ],
           "text": "Delivered 100% of planned internship scope within two months and added three features—Copilot-assisted reply drafting, one-click copying, and in-product feedback—reducing reply-drafting effort by 50%; presented two leadership demos and earned a Pre-Placement Offer (PPO)."
         }
       ]
@@ -233,23 +378,54 @@
   "skills": [
     {
       "label": "Languages",
-      "skills": ["C#", "TypeScript", "JavaScript", "Python", "SQL", "KQL", "C++"]
+      "skills": [
+        "C#",
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "SQL",
+        "KQL",
+        "C++"
+      ]
     },
     {
       "label": "Backend & Cloud",
-      "skills": [".NET / ASP.NET Core", "REST APIs", "Azure Cosmos DB", "Dataverse", "Kubernetes", "Docker"]
+      "skills": [
+        ".NET / ASP.NET Core",
+        "REST APIs",
+        "Azure Cosmos DB",
+        "Dataverse",
+        "Kubernetes",
+        "Docker"
+      ]
     },
     {
       "label": "Frontend",
-      "skills": ["React", "Power Apps Component Framework (PCF)", "Fluent UI"]
+      "skills": [
+        "React",
+        "Power Apps Component Framework (PCF)",
+        "Fluent UI"
+      ]
     },
     {
       "label": "Testing & CI/CD",
-      "skills": ["xUnit", "NUnit", "Reqnroll (BDD)", "Azure DevOps"]
+      "skills": [
+        "xUnit",
+        "NUnit",
+        "Reqnroll (BDD)",
+        "Azure DevOps"
+      ]
     },
     {
       "label": "Observability & AI",
-      "skills": ["Geneva metrics", "Jarvis dashboards", "Kusto", "IcM", "prompt A/B testing", "Copilot agent skills"]
+      "skills": [
+        "Geneva metrics",
+        "Jarvis dashboards",
+        "Kusto",
+        "IcM",
+        "prompt A/B testing",
+        "Copilot agent skills"
+      ]
     }
   ],
   "education": [
