@@ -280,8 +280,39 @@ def append_application_log(
                 "cover_letter_file": cover_letter_path,
                 "notes": notes,
             }
+            
         )
+    rebuild_top_matches_md(min_score=70)
 
+
+def rebuild_top_matches_md(min_score: int = 70) -> None:
+    """Write a clean phone-friendly Markdown table of all roles scoring >= min_score."""
+    if not LOG_PATH.exists():
+        return
+    rows = []
+    with LOG_PATH.open("r", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            try:
+                if int(r.get("match_score") or 0) >= min_score:
+                    rows.append(r)
+            except ValueError:
+                continue
+    rows.sort(key=lambda r: (int(r.get("match_score") or 0), r.get("timestamp_utc") or ""), reverse=True)
+    lines = [
+        f"# Top Matches (Score >= {min_score})",
+        "",
+        "| Score | Company | Role | Region | Status | Apply | CV |",
+        "|---:|---|---|---|---|---|---|",
+    ]
+    for r in rows:
+        url = r.get("job_url") or ""
+        link = f"[Apply]({url})" if url.startswith("http") else "-"
+        cv = f"[PDF]({r['cv_file']})" if r.get("cv_file") else "-"
+        lines.append(
+            f"| {r['match_score']} | {r['company_name']} | {r['role_title']} | {r['region_code']} | {r['status']} | {link} | {cv} |"
+        )
+    (OUTPUT_DIR / "top_matches.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    
 
 def process_single_jd(jd_text: str, job_url: str = "", min_score: int = 75) -> dict | None:
     """Evaluate and tailor a single JD; returns package dict if qualified, else None."""
