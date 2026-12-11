@@ -1,0 +1,7 @@
+Dear Hiring Team at Augustus,
+
+I am writing to express my interest in the Platform Engineer position in Berlin. Augustus is taking a rigorous, systems-oriented approach to building core banking infrastructure by combining national bank charters with automated platforms, and I am eager to contribute to the engineering systems that power this mission.
+
+In my current role as a Software Engineer at Microsoft, I have built and maintained backend services, TypeScript and React applications, and automated testing pipelines for enterprise environments. My work includes building a functional-test pipeline from scratch running 95 scenarios, wiring Geneva metrics through Kubernetes sidecars, and mitigating production incidents through targeted fixes and reliable deployments. I have ownership experience spanning code delivery, observability, and cross-functional feature rollouts across multiple release versions.
+
+I am confident that my background in backend development, Kubernetes observability, and end-to-end service reliability will allow me to help build robust developer platforms and golden paths at Augustus. I require visa sponsorship for relocation to Berlin and welcome the opportunity to discuss how my technical execution aligns with your platform engineering goals.
