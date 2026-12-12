@@ -1,0 +1,5 @@
+I am writing to express my interest in the iOS Developer position at dkbcodefactory in Berlin. While my professional background is rooted in full-stack engineering and frontend component development, I am deeply drawn to your commitment to crafting secure, smooth, and delightful mobile user experiences for millions of banking customers.
+
+During my time at Microsoft, I have owned end-to-end feature delivery from UI implementation in React and TypeScript to backend integrations and post-release monitoring. I built comprehensive functional test pipelines that catch regressions before release and have driven high-impact projects through close collaboration with product, design, and backend engineering teams. These experiences have honed my ability to translate design requirements into robust, reusable components while maintaining strict quality and performance standards.
+
+I am confident that my strong engineering fundamentals, cross-functional collaboration skills, and commitment to production reliability make me a valuable addition to your team. I look forward to contributing to dkbcodefactory's mission of shaping intuitive financial touchpoints.
