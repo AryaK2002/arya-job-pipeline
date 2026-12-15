@@ -1,0 +1,10 @@
+Dear Hiring Team at Arsipa GmbH,
+
+I am writing to express my strong interest in the (Senior) Data Engineer role. With my background in backend software engineering, data integrations, and automated testing at Microsoft, I am eager to contribute to the continuous development and scaling of Arsipa's group-wide data platform and cloud infrastructure.
+
+During my time at Microsoft, I have gained hands-on experience building scalable backend service flows, integrating structured data sources, and establishing comprehensive test pipelines. Specifically, I engineered a functional-test pipeline running 95 scenarios against live environments, reducing manual validation time by 70%. Furthermore, I have focused heavily on production reliability, observability, and deploying robust data-driven features across 50+ enterprise organizations using tools like Kubernetes, automated CI/CD workflows, and Python-compatible environments.
+
+I am particularly drawn to Arsipa's AI-first engineering approach and centralized data initiatives. My experience combining rigorous automated validation, data processing logic, and AI-assisted tooling positions me well to help optimize your data pipelines and architecture. I welcome the opportunity to discuss how my background aligns with your data team's goals.
+
+Sincerely,
+Arya Kanta
