@@ -1,0 +1,5 @@
+I am writing to express my interest in the Solutions Engineer position at Rhoda AI. With a strong background in enterprise customer deployments and AI system delivery at Microsoft, I am eager to help translate advanced robotics capabilities into production-ready solutions for industrial customers.
+
+At Microsoft, I worked directly on taking AI capabilities from proof of concept to general availability across more than 50 enterprise organizations. I led technical design sessions, conducted walkthroughs with cross-functional and partner teams, and designed feature solutions that directly addressed customer adoption barriers, resulting in a 47% increase in feature traffic. I also managed production deployments, ensuring reliability and resolving Sev2 incidents across multiple release versions.
+
+I am confident that my experience in gathering technical requirements, executing system integrations, and collaborating closely with engineering and customer stakeholders will allow me to contribute effectively to Rhoda AI's deployment operations. I look forward to discussing how my background aligns with your team's goals in Munich and across Europe.
