@@ -1,0 +1,5 @@
+I am writing to express my strong interest in the GTM Tech Lead - AI role at Rubrik. As artificial intelligence transitions from pilots into production environments across enterprise organizations, driving clarity around AI governance, permissions, and risk management is critical to unlocking secure adoption.
+
+At Microsoft, I have gained hands-on experience taking enterprise AI capabilities—specifically supervisor AI guardrails—from proof of concept to general availability across more than 50 enterprise organizations. By designing rule-based privacy and profanity controls that address core customer barriers, I helped drive a 47% increase in guardrail feature traffic. I have regularly led technical walkthroughs and design sessions with product, engineering, and partner teams, while also presenting AI solutions to senior leadership to secure private-preview approval.
+
+I am eager to bring my background in building production-grade AI features, conducting technical customer engagements, and bridging engineering execution with go-to-market strategies to help Rubrik accelerate trusted AI operations across Europe. Thank you for your time and consideration.

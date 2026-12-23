@@ -1,0 +1,5 @@
+I am writing to express my strong interest in the Automation, IT Systems & Security Specialist role at RobCo. I am drawn to RobCo's mission of building scalable software-defined automation infrastructure that eliminates manual friction and supports global growth.
+
+In my current role as a Software Engineer at Microsoft within Dynamics 365, I have focused on robust backend service integration, automated functional testing, and production observability. Specifically, I engineered a functional-test pipeline from scratch using C# and Reqnroll running against live Dataverse environments, reducing manual validation time by 70%. Additionally, I have managed production reliability by mitigating Sev2 incidents, wiring metrics through Kubernetes sidecars, and shipping permanent fixes across multiple release versions.
+
+With my practical background in C#, .NET services, cloud-aligned architectures, and automated testing, I am well-prepared to contribute to RobCo's internal IT systems and secure automation workflows. I welcome the opportunity to discuss how my technical skills and ownership mindset align with your engineering goals.
