@@ -1,0 +1,5 @@
+I am writing to express my interest in the GTM Systems Architect role at Taktile. With my background in engineering reliable enterprise software and collaborating across technical and business functions, I am drawn to Taktile's mission of building advanced decision platforms for banking and insurance.
+
+During my time at Microsoft, I contributed to taking complex AI-driven capabilities from proof of concept to general availability across more than 50 enterprise organizations. My work involved building scalable workflows, integrating frontend and backend data systems, conducting technical design sessions with cross-functional partners, and ensuring robust platform reliability. I am accustomed to turning ambiguous technical challenges into structured, maintainable solutions while keeping system integrations consistent and dependable.
+
+I am confident that my systems thinking, hands-on technical foundation in data workflows, and experience driving delivery across complex environments will enable me to contribute effectively to Taktile's operational systems and support your continued scaling. Thank you for considering my application.
