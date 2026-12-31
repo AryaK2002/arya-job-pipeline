@@ -1,0 +1,7 @@
+Dear Hiring Team at Jobgether,
+
+I am writing to express my interest in the (Senior) Android Developer position. I am drawn to Jobgether's focus on building high-performance digital marketplaces and collaborative team environments that value technical excellence and open communication.
+
+In my current role as a Software Engineer at Microsoft, I design and build end-to-end features across frontend and backend systems, taking capabilities from proof of concept to general availability across 50+ enterprise organizations. I have built user-facing interfaces using React and TypeScript, developed robust backend services, and established comprehensive test automation pipelines in C# that reduced manual validation time by 70%. Additionally, I maintain production reliability by mitigating Sev2 incidents, wiring Geneva metrics for observability, and integrating AI-driven development practices into daily engineering workflows.
+
+With a strong foundation in modern software engineering principles, backend integration, and cross-functional collaboration, I am confident in my ability to contribute effectively to your product development initiatives. Please note that I am currently based in India and require visa sponsorship for relocation to Germany. I appreciate your time in reviewing my application and look forward to discussing how my engineering background aligns with your team's goals.

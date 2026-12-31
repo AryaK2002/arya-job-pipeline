@@ -1,0 +1,5 @@
+I am writing to express my strong interest in the Cloud AI & Data Engineer role at Jobgether. Building modern, scalable, and AI-ready cloud platforms requires bridging complex technical execution with practical customer outcomes, a challenge I am eager to tackle within a dynamic consulting environment.
+
+During my work at Microsoft on Dynamics 365 Contact Center, I helped take AI guardrail capabilities from proof of concept to general availability across 50+ enterprise organizations. I designed scalable features including rule-based profanity and personal-information controls that increased feature traffic by 47%. Furthermore, I have led over 10 design sessions and technical walkthroughs across product, engineering, and partner teams, while presenting AI features directly to senior leadership.
+
+My background in developing backend services, cloud-integrated applications, and automated testing pipelines equips me to contribute effectively to your data and AI engineering initiatives. I welcome the opportunity to discuss how my technical experience and customer-focused delivery can add value to your partner engagements and client projects.
