@@ -1,0 +1,5 @@
+I am writing to express my strong interest in the Forward Deployed Engineer position at Lio. Building AI-native capabilities that connect directly to core enterprise systems aligns closely with my engineering background at Microsoft, where I have focused on enterprise AI deployments and customer-facing delivery.
+
+At Microsoft, I helped take an AI guardrail and coaching capability from proof of concept to general availability across 50+ enterprise organizations. Working closely across engineering, product, and partner teams, I designed rule-based guardrails that addressed real enterprise adoption barriers, increasing feature traffic by 47%. I also led 10+ design sessions and technical walkthroughs, presented solutions to senior leadership, and delivered robust full-stack features using TypeScript, React, .NET, and Azure.
+
+I am eager to bring my experience in customer-driven solution design, rapid feature delivery, and production reliability to Lio's Munich team. I look forward to helping Fortune 500 customers successfully deploy and drive value from your AI workforce platform.
